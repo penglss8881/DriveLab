@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "title": "自动驾驶环境决策：可复现合成实验",
+    "generated_at": "2026-10-28T08:44:40.734829+00:00",
+    "seed": 20261028,
+    "seeds": [
+      20291028,
+      20291129,
+      20291230
+    ],
+    "split_seeds": [
+      {
+        "replicate": 0,
+        "train": 20271028,
+        "validation": 20281028,
+        "test": 20291028
+      },
+      {
+        "replicate": 1,
+        "train": 20271129,
+        "validation": 20281129,
+        "test": 20291129
+      },
+      {
+        "replicate": 2,
+        "train": 20271230,
+        "validation": 20281230,
+        "test": 20291230
+      }
+    ],
+    "n_train": 2400,
+    "n_validation": 300,
+    "n_test": 600,
+    "replicates": 3,
+    "noise": 0.15,
+    "noise_levels": [
+      0.0,
+      0.1,
+      0.15,
+      0.2,
+      0.3,
+      0.4
+    ],
+    "missing": 0.03,
+    "conflict": 0.05,
+    "sample_unit": "每个种子、每个实验条件的样本量；测试场景跨条件配对",
+    "training_corruption": {
+      "noise": 0.1,
+      "missing": 0.03,
+      "conflict": 0.04
+    },
+    "validation_corruption": {
+      "noise": 0.15,
+      "missing": 0.03,
+      "conflict": 0.05
+    },
+    "model_selection": "固定训练配置；验证集仅作参数敏感性分析；不依据测试结果选参",
+    "ui_model_training_seed": 20271028,
+    "latency_protocol": "每方法预热10样本；最多48样本/批，重复5批；perf_counter_ns实测；包含该方法完整调用",
+    "latency_hybrid_scope": "混合推理包含规则、贝叶斯、D-S及融合完整调用",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.13.2",
+    "std_definition": "三个独立训练/验证/测试种子上的样本标准差（ddof=1）",
+    "elapsed_seconds": 4.743606499978341
+  },
+  "manifest": [
+    {
+      "replicate": 0,
+      "train": 20271028,
+      "validation": 20281028,
+      "test": 20291028,
+      "n_train": 2400,
+      "n_validation": 300,
+      "n_test": 600,
+      "test_label_sha256": "01a63ddc2ea125f9b229874795544c6523c70d1534a04e98312e1322b7357ad8",
+      "train_label_sha256": "7ff0cdd3392926c4fe74e4e3e7b7724477c92e10c6e461b674fb0eeb630023c2",
+      "validation_label_sha256": "a2928edb2e5b03aac25e8ce09c1fbead560fc8d53320637a2497750719d364e9",
+      "test_class_counts": {
+        "safe": 121,
+        "caution": 320,
+        "danger": 159
+      }
+    },
+    {
+      "replicate": 1,
+      "train": 20271129,
+      "validation": 20281129,
+      "test": 20291129,
+      "n_train": 2400,
+      "n_validation": 300,
+      "n_test": 600,
+      "test_label_sha256": "fef28c15fd38dfa135e10c73ae3df5e1011f677a1d628a0364ccf05ff1caabf7",
+      "train_label_sha256": "b244cf0d4c928a3bae10534589493ece8ae5ac848dc8287e8dfec38932e573d6",
+      "validation_label_sha256": "c15e6abcc0ce4d7695d3b1e3620c9a66e49d2322f0a41a11c595be8a47825974",
+      "test_class_counts": {
+        "safe": 116,
+        "caution": 340,
+        "danger": 144
+      }
+    },
+    {
+      "replicate": 2,
+      "train": 20271230,
+      "validation": 20281230,
+      "test": 20291230,
+      "n_train": 2400,
+      "n_validation": 300,
+      "n_test": 600,
+      "test_label_sha256": "3ebc5f44eb40ba17d5d3f0479575b5823154adbb6ddf7f729a998ab278bcc9ae",
+      "train_label_sha256": "6877967b31fc3a2ed5cd3f0c2c971ed2e86fa29ac0d4f4385a7a6f3a48810ccd",
+      "validation_label_sha256": "cc34d957fc0a3a09071b62153d918ac674d93b16097c1d18dee5bf28092d6e0a",
+      "test_class_counts": {
+        "safe": 108,
+        "caution": 305,
+        "danger": 187
+      }
+    }
+  ]
+}

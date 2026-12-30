@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.sites-runtime/
+.sites-checkout/
+*.log
+qa/
+.openai/
+demo/raw/
+demo/frames/

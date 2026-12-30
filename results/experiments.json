@@ -1,0 +1,2519 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "title": "自动驾驶环境决策：可复现合成实验",
+    "generated_at": "2026-10-28T08:44:40.734829+00:00",
+    "seed": 20261028,
+    "seeds": [
+      20291028,
+      20291129,
+      20291230
+    ],
+    "split_seeds": [
+      {
+        "replicate": 0,
+        "train": 20271028,
+        "validation": 20281028,
+        "test": 20291028
+      },
+      {
+        "replicate": 1,
+        "train": 20271129,
+        "validation": 20281129,
+        "test": 20291129
+      },
+      {
+        "replicate": 2,
+        "train": 20271230,
+        "validation": 20281230,
+        "test": 20291230
+      }
+    ],
+    "n_train": 2400,
+    "n_validation": 300,
+    "n_test": 600,
+    "replicates": 3,
+    "noise": 0.15,
+    "noise_levels": [
+      0.0,
+      0.1,
+      0.15,
+      0.2,
+      0.3,
+      0.4
+    ],
+    "missing": 0.03,
+    "conflict": 0.05,
+    "sample_unit": "每个种子、每个实验条件的样本量；测试场景跨条件配对",
+    "training_corruption": {
+      "noise": 0.1,
+      "missing": 0.03,
+      "conflict": 0.04
+    },
+    "validation_corruption": {
+      "noise": 0.15,
+      "missing": 0.03,
+      "conflict": 0.05
+    },
+    "model_selection": "固定训练配置；验证集仅作参数敏感性分析；不依据测试结果选参",
+    "ui_model_training_seed": 20271028,
+    "latency_protocol": "每方法预热10样本；最多48样本/批，重复5批；perf_counter_ns实测；包含该方法完整调用",
+    "latency_hybrid_scope": "混合推理包含规则、贝叶斯、D-S及融合完整调用",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.13.2",
+    "std_definition": "三个独立训练/验证/测试种子上的样本标准差（ddof=1）",
+    "elapsed_seconds": 4.743606499978341
+  },
+  "summary": [
+    {
+      "algorithm": "rule",
+      "name": "确定性规则",
+      "replicates": 3,
+      "accuracy": 0.9327777777777778,
+      "accuracy_std": 0.012729376930432893,
+      "macro_f1": 0.9283532382186198,
+      "macro_f1_std": 0.016228726609840555,
+      "dangerous_miss_rate": 0.06647192419944917,
+      "dangerous_miss_rate_std": 0.021050891691237965,
+      "false_brake_rate": 0.01721675128153707,
+      "false_brake_rate_std": 0.008322748983432444,
+      "latency_ms": 0.015851388888888887,
+      "latency_ms_std": 0.0004795122546033783,
+      "latency_repeat_std_ms": 0.0002647200549126225,
+      "n": 1800
+    },
+    {
+      "algorithm": "bayes_manual",
+      "name": "贝叶斯·专家参数",
+      "replicates": 3,
+      "accuracy": 0.7472222222222222,
+      "accuracy_std": 0.023648662948658614,
+      "macro_f1": 0.7566070958801285,
+      "macro_f1_std": 0.019310861704616926,
+      "dangerous_miss_rate": 0.21055051999835575,
+      "dangerous_miss_rate_std": 0.02166770396715735,
+      "false_brake_rate": 0.0,
+      "false_brake_rate_std": 0.0,
+      "latency_ms": 0.032127638888888886,
+      "latency_ms_std": 0.000796543785560351,
+      "latency_repeat_std_ms": 0.0008634537237908945,
+      "n": 1800
+    },
+    {
+      "algorithm": "bayes_learned",
+      "name": "贝叶斯·学习参数",
+      "replicates": 3,
+      "accuracy": 0.89,
+      "accuracy_std": 0.010137937550497038,
+      "macro_f1": 0.8822543687957968,
+      "macro_f1_std": 0.00985285865967018,
+      "dangerous_miss_rate": 0.10172386088035366,
+      "dangerous_miss_rate_std": 0.017298546729471603,
+      "false_brake_rate": 0.005959982971477224,
+      "false_brake_rate_std": 0.005171362542893292,
+      "latency_ms": 0.02117375,
+      "latency_ms_std": 0.0006548577824824083,
+      "latency_repeat_std_ms": 0.00038930348551151437,
+      "n": 1800
+    },
+    {
+      "algorithm": "ds",
+      "name": "D-S·经典合成",
+      "replicates": 3,
+      "accuracy": 0.7972222222222223,
+      "accuracy_std": 0.008388704928078635,
+      "macro_f1": 0.78777255621496,
+      "macro_f1_std": 0.01027704946011254,
+      "dangerous_miss_rate": 0.28612078050202355,
+      "dangerous_miss_rate_std": 0.050256680547841985,
+      "false_brake_rate": 0.022939249689510922,
+      "false_brake_rate_std": 0.008786201917632904,
+      "latency_ms": 0.008466944444444444,
+      "latency_ms_std": 2.6254408800836627e-05,
+      "latency_repeat_std_ms": 5.839946057738923e-05,
+      "n": 1800
+    },
+    {
+      "algorithm": "ds_discounted",
+      "name": "D-S·冲突修正",
+      "replicates": 3,
+      "accuracy": 0.7927777777777778,
+      "accuracy_std": 0.006309898162000322,
+      "macro_f1": 0.7827019450991817,
+      "macro_f1_std": 0.007293448999779504,
+      "dangerous_miss_rate": 0.29672581344334953,
+      "dangerous_miss_rate_std": 0.04605453571264221,
+      "false_brake_rate": 0.02878049037923646,
+      "false_brake_rate_std": 0.012071740922491274,
+      "latency_ms": 0.009367361111111111,
+      "latency_ms_std": 0.0007457701711305891,
+      "latency_repeat_std_ms": 0.0010598600401927854,
+      "n": 1800
+    },
+    {
+      "algorithm": "hybrid",
+      "name": "混合推理",
+      "replicates": 3,
+      "accuracy": 0.8966666666666666,
+      "accuracy_std": 0.022422706745122846,
+      "macro_f1": 0.8891161285612803,
+      "macro_f1_std": 0.020935639004371873,
+      "dangerous_miss_rate": 0.06415710938463436,
+      "dangerous_miss_rate_std": 0.017143416119595536,
+      "false_brake_rate": 0.005959982971477224,
+      "false_brake_rate_std": 0.005171362542893292,
+      "latency_ms": 0.06681763888888889,
+      "latency_ms_std": 0.0002666306399275019,
+      "latency_repeat_std_ms": 0.0014978669061276237,
+      "n": 1800
+    }
+  ],
+  "clean_summary": [
+    {
+      "algorithm": "rule",
+      "name": "确定性规则",
+      "replicates": 3,
+      "accuracy": 1.0,
+      "accuracy_std": 0.0,
+      "macro_f1": 1.0,
+      "macro_f1_std": 0.0,
+      "dangerous_miss_rate": 0.0,
+      "dangerous_miss_rate_std": 0.0,
+      "false_brake_rate": 0.0,
+      "false_brake_rate_std": 0.0,
+      "n": 1800
+    },
+    {
+      "algorithm": "bayes_manual",
+      "name": "贝叶斯·专家参数",
+      "replicates": 3,
+      "accuracy": 0.8522222222222222,
+      "accuracy_std": 0.012619796324000607,
+      "macro_f1": 0.8493118888159352,
+      "macro_f1_std": 0.010340698323574645,
+      "dangerous_miss_rate": 0.14539424021943445,
+      "dangerous_miss_rate_std": 0.01385097785443182,
+      "false_brake_rate": 0.0,
+      "false_brake_rate_std": 0.0,
+      "n": 1800
+    },
+    {
+      "algorithm": "bayes_learned",
+      "name": "贝叶斯·学习参数",
+      "replicates": 3,
+      "accuracy": 0.8983333333333333,
+      "accuracy_std": 0.016072751268321542,
+      "macro_f1": 0.8933019925508664,
+      "macro_f1_std": 0.015520641494987065,
+      "dangerous_miss_rate": 0.11633608560634089,
+      "dangerous_miss_rate_std": 0.026095649133505424,
+      "false_brake_rate": 0.0,
+      "false_brake_rate_std": 0.0,
+      "n": 1800
+    },
+    {
+      "algorithm": "ds",
+      "name": "D-S·经典合成",
+      "replicates": 3,
+      "accuracy": 0.8227777777777778,
+      "accuracy_std": 0.0009622504486493984,
+      "macro_f1": 0.8179024970754973,
+      "macro_f1_std": 0.0010472151879493046,
+      "dangerous_miss_rate": 0.26798156369466025,
+      "dangerous_miss_rate_std": 0.02767239658400225,
+      "false_brake_rate": 0.0,
+      "false_brake_rate_std": 0.0,
+      "n": 1800
+    },
+    {
+      "algorithm": "ds_discounted",
+      "name": "D-S·冲突修正",
+      "replicates": 3,
+      "accuracy": 0.8211111111111111,
+      "accuracy_std": 0.0009622504486493984,
+      "macro_f1": 0.8155049845214452,
+      "macro_f1_std": 0.000773834005650237,
+      "dangerous_miss_rate": 0.27417534576247116,
+      "dangerous_miss_rate_std": 0.027270156332603417,
+      "false_brake_rate": 0.0,
+      "false_brake_rate_std": 0.0,
+      "n": 1800
+    },
+    {
+      "algorithm": "hybrid",
+      "name": "混合推理",
+      "replicates": 3,
+      "accuracy": 0.9116666666666666,
+      "accuracy_std": 0.017400510848184232,
+      "macro_f1": 0.9062775822281167,
+      "macro_f1_std": 0.01583884284891619,
+      "dangerous_miss_rate": 0.07329351599606872,
+      "dangerous_miss_rate_std": 0.022161011064629955,
+      "false_brake_rate": 0.0,
+      "false_brake_rate_std": 0.0,
+      "n": 1800
+    }
+  ],
+  "validation_summary": [
+    {
+      "algorithm": "rule",
+      "name": "确定性规则",
+      "replicates": 3,
+      "accuracy": 0.9011111111111111,
+      "accuracy_std": 0.02219442706159794,
+      "macro_f1": 0.8933869061297401,
+      "macro_f1_std": 0.025188246075316913,
+      "dangerous_miss_rate": 0.10150706936933623,
+      "dangerous_miss_rate_std": 0.024265101682801344,
+      "false_brake_rate": 0.0164021164021164,
+      "false_brake_rate_std": 0.016672964292686488,
+      "n": 900
+    },
+    {
+      "algorithm": "bayes_manual",
+      "name": "贝叶斯·专家参数",
+      "replicates": 3,
+      "accuracy": 0.7366666666666667,
+      "accuracy_std": 0.01855921454276678,
+      "macro_f1": 0.7482488915486505,
+      "macro_f1_std": 0.019268744362080564,
+      "dangerous_miss_rate": 0.2072226514120345,
+      "dangerous_miss_rate_std": 0.03537374702381016,
+      "false_brake_rate": 0.005291005291005291,
+      "false_brake_rate_std": 0.009164289987136916,
+      "n": 900
+    },
+    {
+      "algorithm": "bayes_learned",
+      "name": "贝叶斯·学习参数",
+      "replicates": 3,
+      "accuracy": 0.88,
+      "accuracy_std": 0.008819171036881984,
+      "macro_f1": 0.8705302228484465,
+      "macro_f1_std": 0.00924745168752703,
+      "dangerous_miss_rate": 0.08988583550993881,
+      "dangerous_miss_rate_std": 0.007605015004885436,
+      "false_brake_rate": 0.005291005291005291,
+      "false_brake_rate_std": 0.009164289987136916,
+      "n": 900
+    },
+    {
+      "algorithm": "ds",
+      "name": "D-S·经典合成",
+      "replicates": 3,
+      "accuracy": 0.7877777777777778,
+      "accuracy_std": 0.019245008972987584,
+      "macro_f1": 0.7832792433204917,
+      "macro_f1_std": 0.021184037051472905,
+      "dangerous_miss_rate": 0.27623637322346073,
+      "dangerous_miss_rate_std": 0.05048108779317491,
+      "false_brake_rate": 0.027334016043693465,
+      "false_brake_rate_std": 0.019629735291847732,
+      "n": 900
+    },
+    {
+      "algorithm": "ds_discounted",
+      "name": "D-S·冲突修正",
+      "replicates": 3,
+      "accuracy": 0.7822222222222223,
+      "accuracy_std": 0.020092379244472377,
+      "macro_f1": 0.7778441133349292,
+      "macro_f1_std": 0.020135532108986016,
+      "dangerous_miss_rate": 0.28507032581638037,
+      "dangerous_miss_rate_std": 0.04290386437302783,
+      "false_brake_rate": 0.027334016043693465,
+      "false_brake_rate_std": 0.019629735291847732,
+      "n": 900
+    },
+    {
+      "algorithm": "hybrid",
+      "name": "混合推理",
+      "replicates": 3,
+      "accuracy": 0.8877777777777778,
+      "accuracy_std": 0.001924500897298733,
+      "macro_f1": 0.8799904643791331,
+      "macro_f1_std": 0.0033503769981210033,
+      "dangerous_miss_rate": 0.07376914493126832,
+      "dangerous_miss_rate_std": 0.014645402272726284,
+      "false_brake_rate": 0.005291005291005291,
+      "false_brake_rate_std": 0.009164289987136916,
+      "n": 900
+    }
+  ],
+  "noise_curve": [
+    {
+      "algorithm": "rule",
+      "name": "确定性规则",
+      "replicates": 3,
+      "accuracy": 1.0,
+      "accuracy_std": 0.0,
+      "macro_f1": 1.0,
+      "macro_f1_std": 0.0,
+      "dangerous_miss_rate": 0.0,
+      "dangerous_miss_rate_std": 0.0,
+      "false_brake_rate": 0.0,
+      "false_brake_rate_std": 0.0,
+      "n": 1800,
+      "noise": 0.0,
+      "missing": 0.03,
+      "conflict": 0.05
+    },
+    {
+      "algorithm": "bayes_manual",
+      "name": "贝叶斯·专家参数",
+      "replicates": 3,
+      "accuracy": 0.8405555555555556,
+      "accuracy_std": 0.003849001794597466,
+      "macro_f1": 0.8381032839330683,
+      "macro_f1_std": 0.001880899881118336,
+      "dangerous_miss_rate": 0.1666944603265358,
+      "dangerous_miss_rate_std": 0.019523639772171943,
+      "false_brake_rate": 0.0,
+      "false_brake_rate_std": 0.0,
+      "n": 1800,
+      "noise": 0.0,
+      "missing": 0.03,
+      "conflict": 0.05
+    },
+    {
+      "algorithm": "bayes_learned",
+      "name": "贝叶斯·学习参数",
+      "replicates": 3,
+      "accuracy": 0.8972222222222223,
+      "accuracy_std": 0.01250925583244186,
+      "macro_f1": 0.8920530052224485,
+      "macro_f1_std": 0.011796407333704597,
+      "dangerous_miss_rate": 0.1237801152479288,
+      "dangerous_miss_rate_std": 0.019104043397650976,
+      "false_brake_rate": 0.0,
+      "false_brake_rate_std": 0.0,
+      "n": 1800,
+      "noise": 0.0,
+      "missing": 0.03,
+      "conflict": 0.05
+    },
+    {
+      "algorithm": "ds",
+      "name": "D-S·经典合成",
+      "replicates": 3,
+      "accuracy": 0.8111111111111111,
+      "accuracy_std": 0.005853140973807043,
+      "macro_f1": 0.8011091340935773,
+      "macro_f1_std": 0.00560571905727046,
+      "dangerous_miss_rate": 0.27783593425935266,
+      "dangerous_miss_rate_std": 0.02424625923284302,
+      "false_brake_rate": 0.046210098195469146,
+      "false_brake_rate_std": 0.01168447898777153,
+      "n": 1800,
+      "noise": 0.0,
+      "missing": 0.03,
+      "conflict": 0.05
+    },
+    {
+      "algorithm": "ds_discounted",
+      "name": "D-S·冲突修正",
+      "replicates": 3,
+      "accuracy": 0.8094444444444444,
+      "accuracy_std": 0.005853140973807049,
+      "macro_f1": 0.798727285306676,
+      "macro_f1_std": 0.005391560747704085,
+      "dangerous_miss_rate": 0.2840297163271636,
+      "dangerous_miss_rate_std": 0.02363330733660594,
+      "false_brake_rate": 0.046210098195469146,
+      "false_brake_rate_std": 0.01168447898777153,
+      "n": 1800,
+      "noise": 0.0,
+      "missing": 0.03,
+      "conflict": 0.05
+    },
+    {
+      "algorithm": "hybrid",
+      "name": "混合推理",
+      "replicates": 3,
+      "accuracy": 0.9122222222222223,
+      "accuracy_std": 0.015396007178390056,
+      "macro_f1": 0.9065939025259669,
+      "macro_f1_std": 0.013577837827914422,
+      "dangerous_miss_rate": 0.07507604719036462,
+      "dangerous_miss_rate_std": 0.01986620998711451,
+      "false_brake_rate": 0.0,
+      "false_brake_rate_std": 0.0,
+      "n": 1800,
+      "noise": 0.0,
+      "missing": 0.03,
+      "conflict": 0.05
+    },
+    {
+      "algorithm": "rule",
+      "name": "确定性规则",
+      "replicates": 3,
+      "accuracy": 0.955,
+      "accuracy_std": 0.009279607271383356,
+      "macro_f1": 0.9522714627700806,
+      "macro_f1_std": 0.01168423562965192,
+      "dangerous_miss_rate": 0.047453820483787185,
+      "dangerous_miss_rate_std": 0.007043842811411,
+      "false_brake_rate": 0.011588367126507147,
+      "false_brake_rate_std": 0.004920855114395135,
+      "n": 1800,
+      "noise": 0.1,
+      "missing": 0.03,
+      "conflict": 0.05
+    },
+    {
+      "algorithm": "bayes_manual",
+      "name": "贝叶斯·专家参数",
+      "replicates": 3,
+      "accuracy": 0.7711111111111111,
+      "accuracy_std": 0.013977495139343474,
+      "macro_f1": 0.777128231213597,
+      "macro_f1_std": 0.010718815972794875,
+      "dangerous_miss_rate": 0.1950346509863713,
+      "dangerous_miss_rate_std": 0.02272262498724965,
+      "false_brake_rate": 0.0,
+      "false_brake_rate_std": 0.0,
+      "n": 1800,
+      "noise": 0.1,
+      "missing": 0.03,
+      "conflict": 0.05
+    },
+    {
+      "algorithm": "bayes_learned",
+      "name": "贝叶斯·学习参数",
+      "replicates": 3,
+      "accuracy": 0.9,
+      "accuracy_std": 0.008660254037844393,
+      "macro_f1": 0.8942260771892742,
+      "macro_f1_std": 0.00874658678681146,
+      "dangerous_miss_rate": 0.10813602170427919,
+      "dangerous_miss_rate_std": 0.02313541688820689,
+      "false_brake_rate": 0.0028735632183908046,
+      "false_brake_rate_std": 0.004977157493014015,
+      "n": 1800,
+      "noise": 0.1,
+      "missing": 0.03,
+      "conflict": 0.05
+    },
+    {
+      "algorithm": "ds",
+      "name": "D-S·经典合成",
+      "replicates": 3,
+      "accuracy": 0.8105555555555556,
+      "accuracy_std": 0.002545875386086576,
+      "macro_f1": 0.8008823921102824,
+      "macro_f1_std": 0.0018036019050348979,
+      "dangerous_miss_rate": 0.2780543130154673,
+      "dangerous_miss_rate_std": 0.026621330827260398,
+      "false_brake_rate": 0.02569407062615004,
+      "false_brake_rate_std": 0.01354951163385267,
+      "n": 1800,
+      "noise": 0.1,
+      "missing": 0.03,
+      "conflict": 0.05
+    },
+    {
+      "algorithm": "ds_discounted",
+      "name": "D-S·冲突修正",
+      "replicates": 3,
+      "accuracy": 0.8072222222222223,
+      "accuracy_std": 0.002545875386086588,
+      "macro_f1": 0.7967743531332411,
+      "macro_f1_std": 0.001974845104396907,
+      "dangerous_miss_rate": 0.29044187715108916,
+      "dangerous_miss_rate_std": 0.025700436709175767,
+      "false_brake_rate": 0.02878049037923646,
+      "false_brake_rate_std": 0.012071740922491274,
+      "n": 1800,
+      "noise": 0.1,
+      "missing": 0.03,
+      "conflict": 0.05
+    },
+    {
+      "algorithm": "hybrid",
+      "name": "混合推理",
+      "replicates": 3,
+      "accuracy": 0.9077777777777778,
+      "accuracy_std": 0.018282758524338173,
+      "macro_f1": 0.9017238815668992,
+      "macro_f1_std": 0.017230001073189116,
+      "dangerous_miss_rate": 0.062060673325934144,
+      "dangerous_miss_rate_std": 0.019853022506165077,
+      "false_brake_rate": 0.0028735632183908046,
+      "false_brake_rate_std": 0.004977157493014015,
+      "n": 1800,
+      "noise": 0.1,
+      "missing": 0.03,
+      "conflict": 0.05
+    },
+    {
+      "algorithm": "rule",
+      "name": "确定性规则",
+      "replicates": 3,
+      "accuracy": 0.9327777777777778,
+      "accuracy_std": 0.012729376930432893,
+      "macro_f1": 0.9283532382186198,
+      "macro_f1_std": 0.016228726609840555,
+      "dangerous_miss_rate": 0.06647192419944917,
+      "dangerous_miss_rate_std": 0.021050891691237965,
+      "false_brake_rate": 0.01721675128153707,
+      "false_brake_rate_std": 0.008322748983432444,
+      "n": 1800,
+      "noise": 0.15,
+      "missing": 0.03,
+      "conflict": 0.05
+    },
+    {
+      "algorithm": "bayes_manual",
+      "name": "贝叶斯·专家参数",
+      "replicates": 3,
+      "accuracy": 0.7472222222222222,
+      "accuracy_std": 0.023648662948658614,
+      "macro_f1": 0.7566070958801285,
+      "macro_f1_std": 0.019310861704616926,
+      "dangerous_miss_rate": 0.21055051999835575,
+      "dangerous_miss_rate_std": 0.02166770396715735,
+      "false_brake_rate": 0.0,
+      "false_brake_rate_std": 0.0,
+      "n": 1800,
+      "noise": 0.15,
+      "missing": 0.03,
+      "conflict": 0.05
+    },
+    {
+      "algorithm": "bayes_learned",
+      "name": "贝叶斯·学习参数",
+      "replicates": 3,
+      "accuracy": 0.89,
+      "accuracy_std": 0.010137937550497038,
+      "macro_f1": 0.8822543687957968,
+      "macro_f1_std": 0.00985285865967018,
+      "dangerous_miss_rate": 0.10172386088035366,
+      "dangerous_miss_rate_std": 0.017298546729471603,
+      "false_brake_rate": 0.005959982971477224,
+      "false_brake_rate_std": 0.005171362542893292,
+      "n": 1800,
+      "noise": 0.15,
+      "missing": 0.03,
+      "conflict": 0.05
+    },
+    {
+      "algorithm": "ds",
+      "name": "D-S·经典合成",
+      "replicates": 3,
+      "accuracy": 0.7972222222222223,
+      "accuracy_std": 0.008388704928078635,
+      "macro_f1": 0.78777255621496,
+      "macro_f1_std": 0.01027704946011254,
+      "dangerous_miss_rate": 0.28612078050202355,
+      "dangerous_miss_rate_std": 0.050256680547841985,
+      "false_brake_rate": 0.022939249689510922,
+      "false_brake_rate_std": 0.008786201917632904,
+      "n": 1800,
+      "noise": 0.15,
+      "missing": 0.03,
+      "conflict": 0.05
+    },
+    {
+      "algorithm": "ds_discounted",
+      "name": "D-S·冲突修正",
+      "replicates": 3,
+      "accuracy": 0.7927777777777778,
+      "accuracy_std": 0.006309898162000322,
+      "macro_f1": 0.7827019450991817,
+      "macro_f1_std": 0.007293448999779504,
+      "dangerous_miss_rate": 0.29672581344334953,
+      "dangerous_miss_rate_std": 0.04605453571264221,
+      "false_brake_rate": 0.02878049037923646,
+      "false_brake_rate_std": 0.012071740922491274,
+      "n": 1800,
+      "noise": 0.15,
+      "missing": 0.03,
+      "conflict": 0.05
+    },
+    {
+      "algorithm": "hybrid",
+      "name": "混合推理",
+      "replicates": 3,
+      "accuracy": 0.8966666666666666,
+      "accuracy_std": 0.022422706745122846,
+      "macro_f1": 0.8891161285612803,
+      "macro_f1_std": 0.020935639004371873,
+      "dangerous_miss_rate": 0.06415710938463436,
+      "dangerous_miss_rate_std": 0.017143416119595536,
+      "false_brake_rate": 0.005959982971477224,
+      "false_brake_rate_std": 0.005171362542893292,
+      "n": 1800,
+      "noise": 0.15,
+      "missing": 0.03,
+      "conflict": 0.05
+    },
+    {
+      "algorithm": "rule",
+      "name": "确定性规则",
+      "replicates": 3,
+      "accuracy": 0.9,
+      "accuracy_std": 0.005773502691896263,
+      "macro_f1": 0.8929593751294798,
+      "macro_f1_std": 0.011219984977614754,
+      "dangerous_miss_rate": 0.09721708389854894,
+      "dangerous_miss_rate_std": 0.029904556428383796,
+      "false_brake_rate": 0.025931555189653413,
+      "false_brake_rate_std": 0.008042748795651306,
+      "n": 1800,
+      "noise": 0.2,
+      "missing": 0.03,
+      "conflict": 0.05
+    },
+    {
+      "algorithm": "bayes_manual",
+      "name": "贝叶斯·专家参数",
+      "replicates": 3,
+      "accuracy": 0.7305555555555555,
+      "accuracy_std": 0.03258890972458328,
+      "macro_f1": 0.740720182935192,
+      "macro_f1_std": 0.027614786737125765,
+      "dangerous_miss_rate": 0.22600356132542593,
+      "dangerous_miss_rate_std": 0.021549798705036337,
+      "false_brake_rate": 0.0028735632183908046,
+      "false_brake_rate_std": 0.004977157493014015,
+      "n": 1800,
+      "noise": 0.2,
+      "missing": 0.03,
+      "conflict": 0.05
+    },
+    {
+      "algorithm": "bayes_learned",
+      "name": "贝叶斯·学习参数",
+      "replicates": 3,
+      "accuracy": 0.8616666666666667,
+      "accuracy_std": 0.008660254037844393,
+      "macro_f1": 0.8476358975917595,
+      "macro_f1_std": 0.008375814866777995,
+      "dangerous_miss_rate": 0.10970017414246049,
+      "dangerous_miss_rate_std": 0.018911266151492058,
+      "false_brake_rate": 0.008833546189868029,
+      "false_brake_rate_std": 0.00862856962908016,
+      "n": 1800,
+      "noise": 0.2,
+      "missing": 0.03,
+      "conflict": 0.05
+    },
+    {
+      "algorithm": "ds",
+      "name": "D-S·经典合成",
+      "replicates": 3,
+      "accuracy": 0.7672222222222222,
+      "accuracy_std": 0.010584754935143128,
+      "macro_f1": 0.7584994971667994,
+      "macro_f1_std": 0.014919600246987947,
+      "dangerous_miss_rate": 0.29419261987242007,
+      "dangerous_miss_rate_std": 0.04636712975845496,
+      "false_brake_rate": 0.026025669442597342,
+      "false_brake_rate_std": 0.00805249084361074,
+      "n": 1800,
+      "noise": 0.2,
+      "missing": 0.03,
+      "conflict": 0.05
+    },
+    {
+      "algorithm": "ds_discounted",
+      "name": "D-S·冲突修正",
+      "replicates": 3,
+      "accuracy": 0.765,
+      "accuracy_std": 0.007264831572567766,
+      "macro_f1": 0.7559711974776072,
+      "macro_f1_std": 0.010114741438197834,
+      "dangerous_miss_rate": 0.2953527132217476,
+      "dangerous_miss_rate_std": 0.03135284550415285,
+      "false_brake_rate": 0.02878049037923646,
+      "false_brake_rate_std": 0.012071740922491274,
+      "n": 1800,
+      "noise": 0.2,
+      "missing": 0.03,
+      "conflict": 0.05
+    },
+    {
+      "algorithm": "hybrid",
+      "name": "混合推理",
+      "replicates": 3,
+      "accuracy": 0.8783333333333333,
+      "accuracy_std": 0.015898986690282405,
+      "macro_f1": 0.8691679738666142,
+      "macro_f1_std": 0.01689392042296842,
+      "dangerous_miss_rate": 0.07191504389062657,
+      "dangerous_miss_rate_std": 0.010428698841590337,
+      "false_brake_rate": 0.008833546189868029,
+      "false_brake_rate_std": 0.00862856962908016,
+      "n": 1800,
+      "noise": 0.2,
+      "missing": 0.03,
+      "conflict": 0.05
+    },
+    {
+      "algorithm": "rule",
+      "name": "确定性规则",
+      "replicates": 3,
+      "accuracy": 0.8533333333333333,
+      "accuracy_std": 0.005773502691896263,
+      "macro_f1": 0.8438849587399933,
+      "macro_f1_std": 0.009624472031245187,
+      "dangerous_miss_rate": 0.15189655526780943,
+      "dangerous_miss_rate_std": 0.02928194592746029,
+      "false_brake_rate": 0.045997241660773534,
+      "false_brake_rate_std": 0.010704591908214343,
+      "n": 1800,
+      "noise": 0.3,
+      "missing": 0.03,
+      "conflict": 0.05
+    },
+    {
+      "algorithm": "bayes_manual",
+      "name": "贝叶斯·专家参数",
+      "replicates": 3,
+      "accuracy": 0.6983333333333334,
+      "accuracy_std": 0.013642254619787453,
+      "macro_f1": 0.7093561052171933,
+      "macro_f1_std": 0.013725691698436276,
+      "dangerous_miss_rate": 0.2660708079686992,
+      "dangerous_miss_rate_std": 0.043678518476016566,
+      "false_brake_rate": 0.005959982971477224,
+      "false_brake_rate_std": 0.005171362542893292,
+      "n": 1800,
+      "noise": 0.3,
+      "missing": 0.03,
+      "conflict": 0.05
+    },
+    {
+      "algorithm": "bayes_learned",
+      "name": "贝叶斯·学习参数",
+      "replicates": 3,
+      "accuracy": 0.8083333333333333,
+      "accuracy_std": 0.008819171036881984,
+      "macro_f1": 0.7872732681499394,
+      "macro_f1_std": 0.008502295693707924,
+      "dangerous_miss_rate": 0.12962192214411972,
+      "dangerous_miss_rate_std": 0.042269486682329736,
+      "false_brake_rate": 0.008833546189868029,
+      "false_brake_rate_std": 0.00862856962908016,
+      "n": 1800,
+      "noise": 0.3,
+      "missing": 0.03,
+      "conflict": 0.05
+    },
+    {
+      "algorithm": "ds",
+      "name": "D-S·经典合成",
+      "replicates": 3,
+      "accuracy": 0.6833333333333333,
+      "accuracy_std": 0.01364225461978744,
+      "macro_f1": 0.6798598778115424,
+      "macro_f1_std": 0.016276352605381083,
+      "dangerous_miss_rate": 0.31433811851403415,
+      "dangerous_miss_rate_std": 0.04738020165735026,
+      "false_brake_rate": 0.026025669442597342,
+      "false_brake_rate_std": 0.00805249084361074,
+      "n": 1800,
+      "noise": 0.3,
+      "missing": 0.03,
+      "conflict": 0.05
+    },
+    {
+      "algorithm": "ds_discounted",
+      "name": "D-S·冲突修正",
+      "replicates": 3,
+      "accuracy": 0.6733333333333333,
+      "accuracy_std": 0.004409585518440981,
+      "macro_f1": 0.6708085563048738,
+      "macro_f1_std": 0.005171395962684799,
+      "dangerous_miss_rate": 0.32610324480468766,
+      "dangerous_miss_rate_std": 0.028227245665971196,
+      "false_brake_rate": 0.026025669442597342,
+      "false_brake_rate_std": 0.00805249084361074,
+      "n": 1800,
+      "noise": 0.3,
+      "missing": 0.03,
+      "conflict": 0.05
+    },
+    {
+      "algorithm": "hybrid",
+      "name": "混合推理",
+      "replicates": 3,
+      "accuracy": 0.8361111111111111,
+      "accuracy_std": 0.0069388866648871,
+      "macro_f1": 0.825234118401701,
+      "macro_f1_std": 0.00750090761722607,
+      "dangerous_miss_rate": 0.09080492307462341,
+      "dangerous_miss_rate_std": 0.025320623578350663,
+      "false_brake_rate": 0.011919965942954448,
+      "false_brake_rate_std": 0.010342725085786583,
+      "n": 1800,
+      "noise": 0.3,
+      "missing": 0.03,
+      "conflict": 0.05
+    },
+    {
+      "algorithm": "rule",
+      "name": "确定性规则",
+      "replicates": 3,
+      "accuracy": 0.8066666666666666,
+      "accuracy_std": 0.011547005383792526,
+      "macro_f1": 0.790953464664421,
+      "macro_f1_std": 0.0011908744642512522,
+      "dangerous_miss_rate": 0.1788582738222028,
+      "dangerous_miss_rate_std": 0.043355872959936974,
+      "false_brake_rate": 0.07157257000517189,
+      "false_brake_rate_std": 0.031119409233058264,
+      "n": 1800,
+      "noise": 0.4,
+      "missing": 0.03,
+      "conflict": 0.05
+    },
+    {
+      "algorithm": "bayes_manual",
+      "name": "贝叶斯·专家参数",
+      "replicates": 3,
+      "accuracy": 0.6794444444444444,
+      "accuracy_std": 0.016694421334796383,
+      "macro_f1": 0.6867351767847579,
+      "macro_f1_std": 0.01647371742402174,
+      "dangerous_miss_rate": 0.29904062825816435,
+      "dangerous_miss_rate_std": 0.04531817615724132,
+      "false_brake_rate": 0.008714803908116343,
+      "false_brake_rate_std": 0.0005040318574864191,
+      "n": 1800,
+      "noise": 0.4,
+      "missing": 0.03,
+      "conflict": 0.05
+    },
+    {
+      "algorithm": "bayes_learned",
+      "name": "贝叶斯·学习参数",
+      "replicates": 3,
+      "accuracy": 0.7622222222222222,
+      "accuracy_std": 0.010046189622236133,
+      "macro_f1": 0.7339232951084699,
+      "macro_f1_std": 0.007184328327337583,
+      "dangerous_miss_rate": 0.15292305220163155,
+      "dangerous_miss_rate_std": 0.060543679364697116,
+      "false_brake_rate": 0.017098008999785384,
+      "false_brake_rate_std": 0.0077680569356726095,
+      "n": 1800,
+      "noise": 0.4,
+      "missing": 0.03,
+      "conflict": 0.05
+    },
+    {
+      "algorithm": "ds",
+      "name": "D-S·经典合成",
+      "replicates": 3,
+      "accuracy": 0.6011111111111112,
+      "accuracy_std": 0.01895413567692446,
+      "macro_f1": 0.6032091055231468,
+      "macro_f1_std": 0.017905208380785718,
+      "dangerous_miss_rate": 0.3393643239647679,
+      "dangerous_miss_rate_std": 0.034231817125175285,
+      "false_brake_rate": 0.02844889156278916,
+      "false_brake_rate_std": 0.018317079932458475,
+      "n": 1800,
+      "noise": 0.4,
+      "missing": 0.03,
+      "conflict": 0.05
+    },
+    {
+      "algorithm": "ds_discounted",
+      "name": "D-S·冲突修正",
+      "replicates": 3,
+      "accuracy": 0.5961111111111111,
+      "accuracy_std": 0.025837813231629977,
+      "macro_f1": 0.5988746050896644,
+      "macro_f1_std": 0.023434575604041965,
+      "dangerous_miss_rate": 0.35143798323598546,
+      "dangerous_miss_rate_std": 0.039327880276190774,
+      "false_brake_rate": 0.03153531131587558,
+      "false_brake_rate_std": 0.016496832404153762,
+      "n": 1800,
+      "noise": 0.4,
+      "missing": 0.03,
+      "conflict": 0.05
+    },
+    {
+      "algorithm": "hybrid",
+      "name": "混合推理",
+      "replicates": 3,
+      "accuracy": 0.7883333333333333,
+      "accuracy_std": 0.012018504251546616,
+      "macro_f1": 0.7731986373562455,
+      "macro_f1_std": 0.007856179548400354,
+      "dangerous_miss_rate": 0.11651639405523978,
+      "dangerous_miss_rate_std": 0.03401193675912112,
+      "false_brake_rate": 0.02911208919568376,
+      "false_brake_rate_std": 0.010471093294823881,
+      "n": 1800,
+      "noise": 0.4,
+      "missing": 0.03,
+      "conflict": 0.05
+    }
+  ],
+  "stress_tests": [
+    {
+      "algorithm": "rule",
+      "name": "确定性规则",
+      "replicates": 3,
+      "accuracy": 0.9327777777777778,
+      "accuracy_std": 0.012729376930432893,
+      "macro_f1": 0.9283532382186198,
+      "macro_f1_std": 0.016228726609840555,
+      "dangerous_miss_rate": 0.06647192419944917,
+      "dangerous_miss_rate_std": 0.021050891691237965,
+      "false_brake_rate": 0.01721675128153707,
+      "false_brake_rate_std": 0.008322748983432444,
+      "n": 1800,
+      "scenario": "missing_25pct"
+    },
+    {
+      "algorithm": "bayes_manual",
+      "name": "贝叶斯·专家参数",
+      "replicates": 3,
+      "accuracy": 0.7122222222222222,
+      "accuracy_std": 0.017976321874848256,
+      "macro_f1": 0.7268537954901962,
+      "macro_f1_std": 0.011836911951358366,
+      "dangerous_miss_rate": 0.20633032134142013,
+      "dangerous_miss_rate_std": 0.022961086851623347,
+      "false_brake_rate": 0.0,
+      "false_brake_rate_std": 0.0,
+      "n": 1800,
+      "scenario": "missing_25pct"
+    },
+    {
+      "algorithm": "bayes_learned",
+      "name": "贝叶斯·学习参数",
+      "replicates": 3,
+      "accuracy": 0.8927777777777778,
+      "accuracy_std": 0.005091750772173152,
+      "macro_f1": 0.8849638446719426,
+      "macro_f1_std": 0.005082524683629875,
+      "dangerous_miss_rate": 0.1210231710370445,
+      "dangerous_miss_rate_std": 0.02202848244392629,
+      "false_brake_rate": 0.005959982971477224,
+      "false_brake_rate_std": 0.005171362542893292,
+      "n": 1800,
+      "scenario": "missing_25pct"
+    },
+    {
+      "algorithm": "ds",
+      "name": "D-S·经典合成",
+      "replicates": 3,
+      "accuracy": 0.758888888888889,
+      "accuracy_std": 0.006309898162000283,
+      "macro_f1": 0.747610250528121,
+      "macro_f1_std": 0.008834352237539195,
+      "dangerous_miss_rate": 0.2716094537681663,
+      "dangerous_miss_rate_std": 0.044013175525436855,
+      "false_brake_rate": 0.07282947904682492,
+      "false_brake_rate_std": 0.022646069641069445,
+      "n": 1800,
+      "scenario": "missing_25pct"
+    },
+    {
+      "algorithm": "ds_discounted",
+      "name": "D-S·冲突修正",
+      "replicates": 3,
+      "accuracy": 0.7566666666666667,
+      "accuracy_std": 0.007264831572567829,
+      "macro_f1": 0.7447690147295027,
+      "macro_f1_std": 0.009395840117095709,
+      "dangerous_miss_rate": 0.27802161459209185,
+      "dangerous_miss_rate_std": 0.04191122552218662,
+      "false_brake_rate": 0.07558429998346404,
+      "false_brake_rate_std": 0.0185343771823578,
+      "n": 1800,
+      "scenario": "missing_25pct"
+    },
+    {
+      "algorithm": "hybrid",
+      "name": "混合推理",
+      "replicates": 3,
+      "accuracy": 0.9083333333333333,
+      "accuracy_std": 0.017320508075688787,
+      "macro_f1": 0.9006373604589397,
+      "macro_f1_std": 0.016196177594224537,
+      "dangerous_miss_rate": 0.05921357489060042,
+      "dangerous_miss_rate_std": 0.013415215353889214,
+      "false_brake_rate": 0.005959982971477224,
+      "false_brake_rate_std": 0.005171362542893292,
+      "n": 1800,
+      "scenario": "missing_25pct"
+    },
+    {
+      "algorithm": "rule",
+      "name": "确定性规则",
+      "replicates": 3,
+      "accuracy": 0.9327777777777778,
+      "accuracy_std": 0.012729376930432893,
+      "macro_f1": 0.9283532382186198,
+      "macro_f1_std": 0.016228726609840555,
+      "dangerous_miss_rate": 0.06647192419944917,
+      "dangerous_miss_rate_std": 0.021050891691237965,
+      "false_brake_rate": 0.01721675128153707,
+      "false_brake_rate_std": 0.008322748983432444,
+      "n": 1800,
+      "scenario": "conflict_30pct"
+    },
+    {
+      "algorithm": "bayes_manual",
+      "name": "贝叶斯·专家参数",
+      "replicates": 3,
+      "accuracy": 0.7311111111111112,
+      "accuracy_std": 0.03671713698190736,
+      "macro_f1": 0.7347287408219699,
+      "macro_f1_std": 0.03486957401665242,
+      "dangerous_miss_rate": 0.31724524191227854,
+      "dangerous_miss_rate_std": 0.05694625027070148,
+      "false_brake_rate": 0.0,
+      "false_brake_rate_std": 0.0,
+      "n": 1800,
+      "scenario": "conflict_30pct"
+    },
+    {
+      "algorithm": "bayes_learned",
+      "name": "贝叶斯·学习参数",
+      "replicates": 3,
+      "accuracy": 0.8705555555555555,
+      "accuracy_std": 0.011097213530799014,
+      "macro_f1": 0.8627736191256756,
+      "macro_f1_std": 0.01119122514329976,
+      "dangerous_miss_rate": 0.1365717384724044,
+      "dangerous_miss_rate_std": 0.014805003321042424,
+      "false_brake_rate": 0.01754835009798437,
+      "false_brake_rate_std": 0.008838826600576178,
+      "n": 1800,
+      "scenario": "conflict_30pct"
+    },
+    {
+      "algorithm": "ds",
+      "name": "D-S·经典合成",
+      "replicates": 3,
+      "accuracy": 0.7516666666666667,
+      "accuracy_std": 0.007264831572567829,
+      "macro_f1": 0.7208040029149108,
+      "macro_f1_std": 0.0085949818203003,
+      "dangerous_miss_rate": 0.37893198541089773,
+      "dangerous_miss_rate_std": 0.05044923165040527,
+      "false_brake_rate": 0.13323939499488088,
+      "false_brake_rate_std": 0.018986881088232745,
+      "n": 1800,
+      "scenario": "conflict_30pct"
+    },
+    {
+      "algorithm": "ds_discounted",
+      "name": "D-S·冲突修正",
+      "replicates": 3,
+      "accuracy": 0.75,
+      "accuracy_std": 0.00763762615825974,
+      "macro_f1": 0.7190259444521544,
+      "macro_f1_std": 0.007717852413372634,
+      "dangerous_miss_rate": 0.3807145166051936,
+      "dangerous_miss_rate_std": 0.05306621847444278,
+      "false_brake_rate": 0.13908063568460644,
+      "false_brake_rate_std": 0.023810112381157354,
+      "n": 1800,
+      "scenario": "conflict_30pct"
+    },
+    {
+      "algorithm": "hybrid",
+      "name": "混合推理",
+      "replicates": 3,
+      "accuracy": 0.89,
+      "accuracy_std": 0.018929694486000865,
+      "macro_f1": 0.8828409020912509,
+      "macro_f1_std": 0.018917187267774003,
+      "dangerous_miss_rate": 0.08264292947977743,
+      "dangerous_miss_rate_std": 0.027334732220569067,
+      "false_brake_rate": 0.014674786879593567,
+      "false_brake_rate_std": 0.005588108995712796,
+      "n": 1800,
+      "scenario": "conflict_30pct"
+    }
+  ],
+  "confusion_matrices": {
+    "rule": {
+      "labels": [
+        "safe",
+        "caution",
+        "danger"
+      ],
+      "row_axis": "true",
+      "column_axis": "predicted",
+      "matrix": [
+        [
+          313,
+          26,
+          6
+        ],
+        [
+          18,
+          908,
+          39
+        ],
+        [
+          3,
+          29,
+          458
+        ]
+      ]
+    },
+    "bayes_manual": {
+      "labels": [
+        "safe",
+        "caution",
+        "danger"
+      ],
+      "row_axis": "true",
+      "column_axis": "predicted",
+      "matrix": [
+        [
+          333,
+          12,
+          0
+        ],
+        [
+          335,
+          626,
+          4
+        ],
+        [
+          1,
+          103,
+          386
+        ]
+      ]
+    },
+    "bayes_learned": {
+      "labels": [
+        "safe",
+        "caution",
+        "danger"
+      ],
+      "row_axis": "true",
+      "column_axis": "predicted",
+      "matrix": [
+        [
+          304,
+          39,
+          2
+        ],
+        [
+          91,
+          858,
+          16
+        ],
+        [
+          1,
+          49,
+          440
+        ]
+      ]
+    },
+    "ds": {
+      "labels": [
+        "safe",
+        "caution",
+        "danger"
+      ],
+      "row_axis": "true",
+      "column_axis": "predicted",
+      "matrix": [
+        [
+          302,
+          35,
+          8
+        ],
+        [
+          176,
+          785,
+          4
+        ],
+        [
+          12,
+          130,
+          348
+        ]
+      ]
+    },
+    "ds_discounted": {
+      "labels": [
+        "safe",
+        "caution",
+        "danger"
+      ],
+      "row_axis": "true",
+      "column_axis": "predicted",
+      "matrix": [
+        [
+          302,
+          33,
+          10
+        ],
+        [
+          179,
+          782,
+          4
+        ],
+        [
+          14,
+          133,
+          343
+        ]
+      ]
+    },
+    "hybrid": {
+      "labels": [
+        "safe",
+        "caution",
+        "danger"
+      ],
+      "row_axis": "true",
+      "column_axis": "predicted",
+      "matrix": [
+        [
+          304,
+          39,
+          2
+        ],
+        [
+          82,
+          851,
+          32
+        ],
+        [
+          1,
+          30,
+          459
+        ]
+      ]
+    }
+  },
+  "rule_optimization": [
+    {
+      "clutter_rules": 0,
+      "samples": 36,
+      "equivalent": true,
+      "naive_iteration_unit": "full_scan_round",
+      "agenda_iteration_unit": "agenda_fact_pop",
+      "naive_check_unit": "rule_visit",
+      "agenda_check_unit": "indexed_premise_visit",
+      "naive_iterations": 2.5833333333333335,
+      "naive_rule_checks": 38.75,
+      "naive_fact_checks": 39.388888888888886,
+      "naive_latency_ms": 0.014591666666666668,
+      "naive_latency_std_ms": 0.00035686066894102705,
+      "agenda_iterations": 7.583333333333333,
+      "agenda_rule_checks": 9.25,
+      "agenda_fact_checks": 9.25,
+      "agenda_latency_ms": 0.015743888888888887,
+      "agenda_latency_std_ms": 0.00016462171376211316,
+      "speedup": 0.9268146370725856,
+      "check_reduction": 0.7612903225806451
+    },
+    {
+      "clutter_rules": 50,
+      "samples": 36,
+      "equivalent": true,
+      "naive_iteration_unit": "full_scan_round",
+      "agenda_iteration_unit": "agenda_fact_pop",
+      "naive_check_unit": "rule_visit",
+      "agenda_check_unit": "indexed_premise_visit",
+      "naive_iterations": 2.5833333333333335,
+      "naive_rule_checks": 167.91666666666666,
+      "naive_fact_checks": 168.55555555555554,
+      "naive_latency_ms": 0.044804444444444445,
+      "naive_latency_std_ms": 0.0007596285235739621,
+      "agenda_iterations": 7.583333333333333,
+      "agenda_rule_checks": 9.25,
+      "agenda_fact_checks": 9.25,
+      "agenda_latency_ms": 0.040454444444444446,
+      "agenda_latency_std_ms": 0.0010651729268985042,
+      "speedup": 1.1075283583729298,
+      "check_reduction": 0.9449131513647643
+    },
+    {
+      "clutter_rules": 200,
+      "samples": 36,
+      "equivalent": true,
+      "naive_iteration_unit": "full_scan_round",
+      "agenda_iteration_unit": "agenda_fact_pop",
+      "naive_check_unit": "rule_visit",
+      "agenda_check_unit": "indexed_premise_visit",
+      "naive_iterations": 2.5833333333333335,
+      "naive_rule_checks": 555.4166666666666,
+      "naive_fact_checks": 556.0555555555555,
+      "naive_latency_ms": 0.12705166666666667,
+      "naive_latency_std_ms": 0.0009563054228270367,
+      "agenda_iterations": 7.583333333333333,
+      "agenda_rule_checks": 9.25,
+      "agenda_fact_checks": 9.25,
+      "agenda_latency_ms": 0.11900666666666668,
+      "agenda_latency_std_ms": 0.0179784679813601,
+      "speedup": 1.067601254831662,
+      "check_reduction": 0.9833458364591148
+    },
+    {
+      "clutter_rules": 500,
+      "samples": 36,
+      "equivalent": true,
+      "naive_iteration_unit": "full_scan_round",
+      "agenda_iteration_unit": "agenda_fact_pop",
+      "naive_check_unit": "rule_visit",
+      "agenda_check_unit": "indexed_premise_visit",
+      "naive_iterations": 2.5833333333333335,
+      "naive_rule_checks": 1330.4166666666667,
+      "naive_fact_checks": 1331.0555555555557,
+      "naive_latency_ms": 0.2945361111111111,
+      "naive_latency_std_ms": 0.003944511443092954,
+      "agenda_iterations": 7.583333333333333,
+      "agenda_rule_checks": 9.25,
+      "agenda_fact_checks": 9.25,
+      "agenda_latency_ms": 0.25091722222222224,
+      "agenda_latency_std_ms": 0.0043140281332610525,
+      "speedup": 1.1738377641143272,
+      "check_reduction": 0.9930472909489508
+    }
+  ],
+  "sensitivity": [
+    {
+      "parameter": "declared_reliability",
+      "value": 0.35,
+      "split": "validation",
+      "algorithm": "ds",
+      "name": "D-S·经典合成",
+      "accuracy": 0.7877777777777778,
+      "accuracy_std": 0.019245008972987584,
+      "macro_f1": 0.7832792433204917,
+      "macro_f1_std": 0.021184037051472905,
+      "dangerous_miss_rate": 0.27623637322346073,
+      "dangerous_miss_rate_std": 0.05048108779317491,
+      "false_brake_rate": 0.027334016043693465,
+      "false_brake_rate_std": 0.019629735291847732
+    },
+    {
+      "parameter": "declared_reliability",
+      "value": 0.35,
+      "split": "validation",
+      "algorithm": "ds_discounted",
+      "name": "D-S·冲突修正",
+      "accuracy": 0.7844444444444445,
+      "accuracy_std": 0.013877773329774246,
+      "macro_f1": 0.7798699889390674,
+      "macro_f1_std": 0.014677901176691176,
+      "dangerous_miss_rate": 0.2849268537934248,
+      "dangerous_miss_rate_std": 0.037593969287208116,
+      "false_brake_rate": 0.027334016043693465,
+      "false_brake_rate_std": 0.019629735291847732
+    },
+    {
+      "parameter": "declared_reliability",
+      "value": 0.35,
+      "split": "validation",
+      "algorithm": "hybrid",
+      "name": "混合推理",
+      "accuracy": 0.8866666666666667,
+      "accuracy_std": 0.003333333333333355,
+      "macro_f1": 0.8788379533462504,
+      "macro_f1_std": 0.002111332918942913,
+      "dangerous_miss_rate": 0.07376914493126832,
+      "dangerous_miss_rate_std": 0.014645402272726284,
+      "false_brake_rate": 0.005291005291005291,
+      "false_brake_rate_std": 0.009164289987136916
+    },
+    {
+      "parameter": "declared_reliability",
+      "value": 0.5,
+      "split": "validation",
+      "algorithm": "ds",
+      "name": "D-S·经典合成",
+      "accuracy": 0.7877777777777778,
+      "accuracy_std": 0.019245008972987584,
+      "macro_f1": 0.7832792433204917,
+      "macro_f1_std": 0.021184037051472905,
+      "dangerous_miss_rate": 0.27623637322346073,
+      "dangerous_miss_rate_std": 0.05048108779317491,
+      "false_brake_rate": 0.027334016043693465,
+      "false_brake_rate_std": 0.019629735291847732
+    },
+    {
+      "parameter": "declared_reliability",
+      "value": 0.5,
+      "split": "validation",
+      "algorithm": "ds_discounted",
+      "name": "D-S·冲突修正",
+      "accuracy": 0.7833333333333333,
+      "accuracy_std": 0.016666666666666663,
+      "macro_f1": 0.7788396857402703,
+      "macro_f1_std": 0.01702326867418752,
+      "dangerous_miss_rate": 0.28507032581638037,
+      "dangerous_miss_rate_std": 0.04290386437302783,
+      "false_brake_rate": 0.027334016043693465,
+      "false_brake_rate_std": 0.019629735291847732
+    },
+    {
+      "parameter": "declared_reliability",
+      "value": 0.5,
+      "split": "validation",
+      "algorithm": "hybrid",
+      "name": "混合推理",
+      "accuracy": 0.8866666666666667,
+      "accuracy_std": 0.003333333333333355,
+      "macro_f1": 0.8786238411604828,
+      "macro_f1_std": 0.0048729806537322964,
+      "dangerous_miss_rate": 0.07376914493126832,
+      "dangerous_miss_rate_std": 0.014645402272726284,
+      "false_brake_rate": 0.005291005291005291,
+      "false_brake_rate_std": 0.009164289987136916
+    },
+    {
+      "parameter": "declared_reliability",
+      "value": 0.65,
+      "split": "validation",
+      "algorithm": "ds",
+      "name": "D-S·经典合成",
+      "accuracy": 0.7877777777777778,
+      "accuracy_std": 0.019245008972987584,
+      "macro_f1": 0.7832792433204917,
+      "macro_f1_std": 0.021184037051472905,
+      "dangerous_miss_rate": 0.27623637322346073,
+      "dangerous_miss_rate_std": 0.05048108779317491,
+      "false_brake_rate": 0.027334016043693465,
+      "false_brake_rate_std": 0.019629735291847732
+    },
+    {
+      "parameter": "declared_reliability",
+      "value": 0.65,
+      "split": "validation",
+      "algorithm": "ds_discounted",
+      "name": "D-S·冲突修正",
+      "accuracy": 0.7811111111111111,
+      "accuracy_std": 0.018358568490953707,
+      "macro_f1": 0.7768803862716452,
+      "macro_f1_std": 0.018578418303288505,
+      "dangerous_miss_rate": 0.28507032581638037,
+      "dangerous_miss_rate_std": 0.04290386437302783,
+      "false_brake_rate": 0.027334016043693465,
+      "false_brake_rate_std": 0.019629735291847732
+    },
+    {
+      "parameter": "declared_reliability",
+      "value": 0.65,
+      "split": "validation",
+      "algorithm": "hybrid",
+      "name": "混合推理",
+      "accuracy": 0.8877777777777778,
+      "accuracy_std": 0.00384900179459753,
+      "macro_f1": 0.8796628012031084,
+      "macro_f1_std": 0.004965836975105175,
+      "dangerous_miss_rate": 0.07376914493126832,
+      "dangerous_miss_rate_std": 0.014645402272726284,
+      "false_brake_rate": 0.005291005291005291,
+      "false_brake_rate_std": 0.009164289987136916
+    },
+    {
+      "parameter": "declared_reliability",
+      "value": 0.8,
+      "split": "validation",
+      "algorithm": "ds",
+      "name": "D-S·经典合成",
+      "accuracy": 0.7877777777777778,
+      "accuracy_std": 0.019245008972987584,
+      "macro_f1": 0.7832792433204917,
+      "macro_f1_std": 0.021184037051472905,
+      "dangerous_miss_rate": 0.27623637322346073,
+      "dangerous_miss_rate_std": 0.05048108779317491,
+      "false_brake_rate": 0.027334016043693465,
+      "false_brake_rate_std": 0.019629735291847732
+    },
+    {
+      "parameter": "declared_reliability",
+      "value": 0.8,
+      "split": "validation",
+      "algorithm": "ds_discounted",
+      "name": "D-S·冲突修正",
+      "accuracy": 0.7822222222222223,
+      "accuracy_std": 0.020092379244472377,
+      "macro_f1": 0.7778441133349292,
+      "macro_f1_std": 0.020135532108986016,
+      "dangerous_miss_rate": 0.28507032581638037,
+      "dangerous_miss_rate_std": 0.04290386437302783,
+      "false_brake_rate": 0.027334016043693465,
+      "false_brake_rate_std": 0.019629735291847732
+    },
+    {
+      "parameter": "declared_reliability",
+      "value": 0.8,
+      "split": "validation",
+      "algorithm": "hybrid",
+      "name": "混合推理",
+      "accuracy": 0.8866666666666667,
+      "accuracy_std": 0.003333333333333355,
+      "macro_f1": 0.878351229923518,
+      "macro_f1_std": 0.0027237987442236796,
+      "dangerous_miss_rate": 0.07376914493126832,
+      "dangerous_miss_rate_std": 0.014645402272726284,
+      "false_brake_rate": 0.005291005291005291,
+      "false_brake_rate_std": 0.009164289987136916
+    },
+    {
+      "parameter": "declared_reliability",
+      "value": 0.95,
+      "split": "validation",
+      "algorithm": "ds",
+      "name": "D-S·经典合成",
+      "accuracy": 0.7877777777777778,
+      "accuracy_std": 0.019245008972987584,
+      "macro_f1": 0.7832792433204917,
+      "macro_f1_std": 0.021184037051472905,
+      "dangerous_miss_rate": 0.27623637322346073,
+      "dangerous_miss_rate_std": 0.05048108779317491,
+      "false_brake_rate": 0.027334016043693465,
+      "false_brake_rate_std": 0.019629735291847732
+    },
+    {
+      "parameter": "declared_reliability",
+      "value": 0.95,
+      "split": "validation",
+      "algorithm": "ds_discounted",
+      "name": "D-S·冲突修正",
+      "accuracy": 0.78,
+      "accuracy_std": 0.021858128414340008,
+      "macro_f1": 0.7756169539621459,
+      "macro_f1_std": 0.02208583091153146,
+      "dangerous_miss_rate": 0.28913536646678684,
+      "dangerous_miss_rate_std": 0.049288080106056405,
+      "false_brake_rate": 0.027334016043693465,
+      "false_brake_rate_std": 0.019629735291847732
+    },
+    {
+      "parameter": "declared_reliability",
+      "value": 0.95,
+      "split": "validation",
+      "algorithm": "hybrid",
+      "name": "混合推理",
+      "accuracy": 0.8766666666666667,
+      "accuracy_std": 0.012018504251546677,
+      "macro_f1": 0.8690143611923463,
+      "macro_f1_std": 0.011873367543507023,
+      "dangerous_miss_rate": 0.07783418558167482,
+      "dangerous_miss_rate_std": 0.010394361574908022,
+      "false_brake_rate": 0.005291005291005291,
+      "false_brake_rate_std": 0.009164289987136916
+    },
+    {
+      "parameter": "declared_reliability",
+      "value": 1.0,
+      "split": "validation",
+      "algorithm": "ds",
+      "name": "D-S·经典合成",
+      "accuracy": 0.7877777777777778,
+      "accuracy_std": 0.019245008972987584,
+      "macro_f1": 0.7832792433204917,
+      "macro_f1_std": 0.021184037051472905,
+      "dangerous_miss_rate": 0.27623637322346073,
+      "dangerous_miss_rate_std": 0.05048108779317491,
+      "false_brake_rate": 0.027334016043693465,
+      "false_brake_rate_std": 0.019629735291847732
+    },
+    {
+      "parameter": "declared_reliability",
+      "value": 1.0,
+      "split": "validation",
+      "algorithm": "ds_discounted",
+      "name": "D-S·冲突修正",
+      "accuracy": 0.7788888888888889,
+      "accuracy_std": 0.02219442706159798,
+      "macro_f1": 0.7744425395702769,
+      "macro_f1_std": 0.022545753744933707,
+      "dangerous_miss_rate": 0.2930569350942378,
+      "dangerous_miss_rate_std": 0.04894545641150824,
+      "false_brake_rate": 0.027334016043693465,
+      "false_brake_rate_std": 0.019629735291847732
+    },
+    {
+      "parameter": "declared_reliability",
+      "value": 1.0,
+      "split": "validation",
+      "algorithm": "hybrid",
+      "name": "混合推理",
+      "accuracy": 0.8777777777777778,
+      "accuracy_std": 0.010183501544346316,
+      "macro_f1": 0.8703494179195668,
+      "macro_f1_std": 0.009665426143895057,
+      "dangerous_miss_rate": 0.07783418558167482,
+      "dangerous_miss_rate_std": 0.010394361574908022,
+      "false_brake_rate": 0.005291005291005291,
+      "false_brake_rate_std": 0.009164289987136916
+    },
+    {
+      "parameter": "laplace_alpha",
+      "value": 0.01,
+      "split": "validation",
+      "algorithm": "bayes_learned",
+      "name": "贝叶斯·学习参数",
+      "accuracy": 0.8822222222222222,
+      "accuracy_std": 0.0069388866648871,
+      "macro_f1": 0.8728490318994,
+      "macro_f1_std": 0.006928277930350775,
+      "dangerous_miss_rate": 0.09380740413738979,
+      "dangerous_miss_rate_std": 0.003917916340079148,
+      "false_brake_rate": 0.005291005291005291,
+      "false_brake_rate_std": 0.009164289987136916
+    },
+    {
+      "parameter": "laplace_alpha",
+      "value": 0.1,
+      "split": "validation",
+      "algorithm": "bayes_learned",
+      "name": "贝叶斯·学习参数",
+      "accuracy": 0.8833333333333333,
+      "accuracy_std": 0.006666666666666654,
+      "macro_f1": 0.8738755477141827,
+      "macro_f1_std": 0.006457233761159757,
+      "dangerous_miss_rate": 0.08988583550993881,
+      "dangerous_miss_rate_std": 0.007605015004885436,
+      "false_brake_rate": 0.005291005291005291,
+      "false_brake_rate_std": 0.009164289987136916
+    },
+    {
+      "parameter": "laplace_alpha",
+      "value": 1.0,
+      "split": "validation",
+      "algorithm": "bayes_learned",
+      "name": "贝叶斯·学习参数",
+      "accuracy": 0.88,
+      "accuracy_std": 0.008819171036881984,
+      "macro_f1": 0.8705302228484465,
+      "macro_f1_std": 0.00924745168752703,
+      "dangerous_miss_rate": 0.08988583550993881,
+      "dangerous_miss_rate_std": 0.007605015004885436,
+      "false_brake_rate": 0.005291005291005291,
+      "false_brake_rate_std": 0.009164289987136916
+    },
+    {
+      "parameter": "laplace_alpha",
+      "value": 5.0,
+      "split": "validation",
+      "algorithm": "bayes_learned",
+      "name": "贝叶斯·学习参数",
+      "accuracy": 0.8677777777777778,
+      "accuracy_std": 0.012619796324000582,
+      "macro_f1": 0.8594345022983216,
+      "macro_f1_std": 0.011173000363310556,
+      "dangerous_miss_rate": 0.08988583550993881,
+      "dangerous_miss_rate_std": 0.007605015004885436,
+      "false_brake_rate": 0.005291005291005291,
+      "false_brake_rate_std": 0.009164289987136916
+    },
+    {
+      "parameter": "laplace_alpha",
+      "value": 20.0,
+      "split": "validation",
+      "algorithm": "bayes_learned",
+      "name": "贝叶斯·学习参数",
+      "accuracy": 0.8377777777777778,
+      "accuracy_std": 0.005091750772173164,
+      "macro_f1": 0.8333136040678326,
+      "macro_f1_std": 0.0043309652023252425,
+      "dangerous_miss_rate": 0.09380740413738979,
+      "dangerous_miss_rate_std": 0.003917916340079148,
+      "false_brake_rate": 0.005291005291005291,
+      "false_brake_rate_std": 0.009164289987136916
+    }
+  ],
+  "manifest": [
+    {
+      "replicate": 0,
+      "train": 20271028,
+      "validation": 20281028,
+      "test": 20291028,
+      "n_train": 2400,
+      "n_validation": 300,
+      "n_test": 600,
+      "test_label_sha256": "01a63ddc2ea125f9b229874795544c6523c70d1534a04e98312e1322b7357ad8",
+      "train_label_sha256": "7ff0cdd3392926c4fe74e4e3e7b7724477c92e10c6e461b674fb0eeb630023c2",
+      "validation_label_sha256": "a2928edb2e5b03aac25e8ce09c1fbead560fc8d53320637a2497750719d364e9",
+      "test_class_counts": {
+        "safe": 121,
+        "caution": 320,
+        "danger": 159
+      }
+    },
+    {
+      "replicate": 1,
+      "train": 20271129,
+      "validation": 20281129,
+      "test": 20291129,
+      "n_train": 2400,
+      "n_validation": 300,
+      "n_test": 600,
+      "test_label_sha256": "fef28c15fd38dfa135e10c73ae3df5e1011f677a1d628a0364ccf05ff1caabf7",
+      "train_label_sha256": "b244cf0d4c928a3bae10534589493ece8ae5ac848dc8287e8dfec38932e573d6",
+      "validation_label_sha256": "c15e6abcc0ce4d7695d3b1e3620c9a66e49d2322f0a41a11c595be8a47825974",
+      "test_class_counts": {
+        "safe": 116,
+        "caution": 340,
+        "danger": 144
+      }
+    },
+    {
+      "replicate": 2,
+      "train": 20271230,
+      "validation": 20281230,
+      "test": 20291230,
+      "n_train": 2400,
+      "n_validation": 300,
+      "n_test": 600,
+      "test_label_sha256": "3ebc5f44eb40ba17d5d3f0479575b5823154adbb6ddf7f729a998ab278bcc9ae",
+      "train_label_sha256": "6877967b31fc3a2ed5cd3f0c2c971ed2e86fa29ac0d4f4385a7a6f3a48810ccd",
+      "validation_label_sha256": "cc34d957fc0a3a09071b62153d918ac674d93b16097c1d18dee5bf28092d6e0a",
+      "test_class_counts": {
+        "safe": 108,
+        "caution": 305,
+        "danger": 187
+      }
+    }
+  ],
+  "per_seed": [
+    {
+      "test_seed": 20291028,
+      "methods": {
+        "rule": {
+          "accuracy": 0.93,
+          "macro_f1": 0.925859049367946,
+          "dangerous_miss_rate": 0.050314465408805034,
+          "false_brake_rate": 0.01652892561983471,
+          "n": 600,
+          "class_counts": {
+            "safe": 121,
+            "caution": 320,
+            "danger": 159
+          },
+          "confusion_matrix": [
+            [
+              108,
+              11,
+              2
+            ],
+            [
+              6,
+              299,
+              15
+            ],
+            [
+              1,
+              7,
+              151
+            ]
+          ],
+          "latency_ms": 0.016141666666666665,
+          "latency_repeat_std_ms": 0.00019223760074160508,
+          "latency_repeats_ms": [
+            0.01631875,
+            0.0163125,
+            0.016020833333333335,
+            0.016181249999999998,
+            0.015875
+          ],
+          "latency_batch_size": 48
+        },
+        "bayes_manual": {
+          "accuracy": 0.7683333333333333,
+          "macro_f1": 0.7771944677883426,
+          "dangerous_miss_rate": 0.1949685534591195,
+          "false_brake_rate": 0.0,
+          "n": 600,
+          "class_counts": {
+            "safe": 121,
+            "caution": 320,
+            "danger": 159
+          },
+          "confusion_matrix": [
+            [
+              118,
+              3,
+              0
+            ],
+            [
+              103,
+              215,
+              2
+            ],
+            [
+              0,
+              31,
+              128
+            ]
+          ],
+          "latency_ms": 0.032114166666666666,
+          "latency_repeat_std_ms": 0.00041450847314084634,
+          "latency_repeats_ms": [
+            0.032779166666666665,
+            0.032091666666666664,
+            0.03182083333333333,
+            0.03171875,
+            0.03216041666666667
+          ],
+          "latency_batch_size": 48
+        },
+        "bayes_learned": {
+          "accuracy": 0.8783333333333333,
+          "macro_f1": 0.8708817992504093,
+          "dangerous_miss_rate": 0.08176100628930817,
+          "false_brake_rate": 0.0,
+          "n": 600,
+          "class_counts": {
+            "safe": 121,
+            "caution": 320,
+            "danger": 159
+          },
+          "confusion_matrix": [
+            [
+              101,
+              20,
+              0
+            ],
+            [
+              34,
+              280,
+              6
+            ],
+            [
+              0,
+              13,
+              146
+            ]
+          ],
+          "latency_ms": 0.021909583333333333,
+          "latency_repeat_std_ms": 0.0010501328867629609,
+          "latency_repeats_ms": [
+            0.020843749999999998,
+            0.023624999999999997,
+            0.022010416666666668,
+            0.021677083333333333,
+            0.021391666666666666
+          ],
+          "latency_batch_size": 48
+        },
+        "ds": {
+          "accuracy": 0.7983333333333333,
+          "macro_f1": 0.791720640734974,
+          "dangerous_miss_rate": 0.24528301886792453,
+          "false_brake_rate": 0.03305785123966942,
+          "n": 600,
+          "class_counts": {
+            "safe": 121,
+            "caution": 320,
+            "danger": 159
+          },
+          "confusion_matrix": [
+            [
+              103,
+              14,
+              4
+            ],
+            [
+              62,
+              256,
+              2
+            ],
+            [
+              1,
+              38,
+              120
+            ]
+          ],
+          "latency_ms": 0.008475416666666666,
+          "latency_repeat_std_ms": 6.150951258861462e-05,
+          "latency_repeats_ms": [
+            0.008552083333333333,
+            0.008520833333333333,
+            0.008433333333333333,
+            0.008468749999999999,
+            0.008402083333333333
+          ],
+          "latency_batch_size": 48
+        },
+        "ds_discounted": {
+          "accuracy": 0.79,
+          "macro_f1": 0.7824542678150628,
+          "dangerous_miss_rate": 0.2578616352201258,
+          "false_brake_rate": 0.04132231404958678,
+          "n": 600,
+          "class_counts": {
+            "safe": 121,
+            "caution": 320,
+            "danger": 159
+          },
+          "confusion_matrix": [
+            [
+              103,
+              13,
+              5
+            ],
+            [
+              65,
+              253,
+              2
+            ],
+            [
+              3,
+              38,
+              118
+            ]
+          ],
+          "latency_ms": 0.009177916666666666,
+          "latency_repeat_std_ms": 0.0004589262263697728,
+          "latency_repeats_ms": [
+            0.008772916666666667,
+            0.00875625,
+            0.009716666666666667,
+            0.0096125,
+            0.00903125
+          ],
+          "latency_batch_size": 48
+        },
+        "hybrid": {
+          "accuracy": 0.8783333333333333,
+          "macro_f1": 0.8718339946333741,
+          "dangerous_miss_rate": 0.050314465408805034,
+          "false_brake_rate": 0.0,
+          "n": 600,
+          "class_counts": {
+            "safe": 121,
+            "caution": 320,
+            "danger": 159
+          },
+          "confusion_matrix": [
+            [
+              103,
+              18,
+              0
+            ],
+            [
+              34,
+              273,
+              13
+            ],
+            [
+              0,
+              8,
+              151
+            ]
+          ],
+          "latency_ms": 0.06663041666666666,
+          "latency_repeat_std_ms": 0.0004298881475970765,
+          "latency_repeats_ms": [
+            0.06712291666666667,
+            0.06697708333333334,
+            0.06665625,
+            0.06622708333333334,
+            0.06616875
+          ],
+          "latency_batch_size": 48
+        }
+      }
+    },
+    {
+      "test_seed": 20291129,
+      "methods": {
+        "rule": {
+          "accuracy": 0.9216666666666666,
+          "macro_f1": 0.9135159975983346,
+          "dangerous_miss_rate": 0.09027777777777778,
+          "false_brake_rate": 0.02586206896551724,
+          "n": 600,
+          "class_counts": {
+            "safe": 116,
+            "caution": 340,
+            "danger": 144
+          },
+          "confusion_matrix": [
+            [
+              104,
+              9,
+              3
+            ],
+            [
+              7,
+              318,
+              15
+            ],
+            [
+              2,
+              11,
+              131
+            ]
+          ],
+          "latency_ms": 0.015297916666666666,
+          "latency_repeat_std_ms": 0.00013415275548998406,
+          "latency_repeats_ms": [
+            0.015516666666666666,
+            0.015235416666666666,
+            0.015295833333333333,
+            0.015156250000000001,
+            0.015285416666666668
+          ],
+          "latency_batch_size": 48
+        },
+        "bayes_manual": {
+          "accuracy": 0.7216666666666667,
+          "macro_f1": 0.7388952249586929,
+          "dangerous_miss_rate": 0.2013888888888889,
+          "false_brake_rate": 0.0,
+          "n": 600,
+          "class_counts": {
+            "safe": 116,
+            "caution": 340,
+            "danger": 144
+          },
+          "confusion_matrix": [
+            [
+              112,
+              4,
+              0
+            ],
+            [
+              133,
+              206,
+              1
+            ],
+            [
+              0,
+              29,
+              115
+            ]
+          ],
+          "latency_ms": 0.03293083333333333,
+          "latency_repeat_std_ms": 0.0020214230239281104,
+          "latency_repeats_ms": [
+            0.03312291666666667,
+            0.03627291666666667,
+            0.032460416666666665,
+            0.031733333333333336,
+            0.031064583333333336
+          ],
+          "latency_batch_size": 48
+        },
+        "bayes_learned": {
+          "accuracy": 0.895,
+          "macro_f1": 0.8882187187028241,
+          "dangerous_miss_rate": 0.1111111111111111,
+          "false_brake_rate": 0.008620689655172414,
+          "n": 600,
+          "class_counts": {
+            "safe": 116,
+            "caution": 340,
+            "danger": 144
+          },
+          "confusion_matrix": [
+            [
+              108,
+              7,
+              1
+            ],
+            [
+              33,
+              301,
+              6
+            ],
+            [
+              0,
+              16,
+              128
+            ]
+          ],
+          "latency_ms": 0.02095666666666667,
+          "latency_repeat_std_ms": 6.595321363579561e-05,
+          "latency_repeats_ms": [
+            0.020927083333333332,
+            0.02102291666666667,
+            0.02099166666666667,
+            0.02098541666666667,
+            0.020856250000000003
+          ],
+          "latency_batch_size": 48
+        },
+        "ds": {
+          "accuracy": 0.805,
+          "macro_f1": 0.7954901194500565,
+          "dangerous_miss_rate": 0.2708333333333333,
+          "false_brake_rate": 0.017241379310344827,
+          "n": 600,
+          "class_counts": {
+            "safe": 116,
+            "caution": 340,
+            "danger": 144
+          },
+          "confusion_matrix": [
+            [
+              105,
+              9,
+              2
+            ],
+            [
+              65,
+              273,
+              2
+            ],
+            [
+              3,
+              36,
+              105
+            ]
+          ],
+          "latency_ms": 0.008487916666666666,
+          "latency_repeat_std_ms": 4.9900073758573996e-05,
+          "latency_repeats_ms": [
+            0.0085375,
+            0.008514583333333334,
+            0.008468749999999999,
+            0.008508333333333333,
+            0.008410416666666667
+          ],
+          "latency_batch_size": 48
+        },
+        "ds_discounted": {
+          "accuracy": 0.8,
+          "macro_f1": 0.7901160779935045,
+          "dangerous_miss_rate": 0.2847222222222222,
+          "false_brake_rate": 0.017241379310344827,
+          "n": 600,
+          "class_counts": {
+            "safe": 116,
+            "caution": 340,
+            "danger": 144
+          },
+          "confusion_matrix": [
+            [
+              105,
+              9,
+              2
+            ],
+            [
+              66,
+              272,
+              2
+            ],
+            [
+              3,
+              38,
+              103
+            ]
+          ],
+          "latency_ms": 0.010189583333333333,
+          "latency_repeat_std_ms": 0.0026197401005528097,
+          "latency_repeats_ms": [
+            0.010152083333333334,
+            0.014735416666666667,
+            0.008772916666666667,
+            0.00864375,
+            0.00864375
+          ],
+          "latency_batch_size": 48
+        },
+        "hybrid": {
+          "accuracy": 0.89,
+          "macro_f1": 0.8831183135428273,
+          "dangerous_miss_rate": 0.08333333333333333,
+          "false_brake_rate": 0.008620689655172414,
+          "n": 600,
+          "class_counts": {
+            "safe": 116,
+            "caution": 340,
+            "danger": 144
+          },
+          "confusion_matrix": [
+            [
+              106,
+              9,
+              1
+            ],
+            [
+              31,
+              296,
+              13
+            ],
+            [
+              0,
+              12,
+              132
+            ]
+          ],
+          "latency_ms": 0.06712291666666667,
+          "latency_repeat_std_ms": 0.0025291276253164635,
+          "latency_repeats_ms": [
+            0.07117916666666667,
+            0.06798958333333334,
+            0.06527291666666667,
+            0.06524166666666667,
+            0.06593125
+          ],
+          "latency_batch_size": 48
+        }
+      }
+    },
+    {
+      "test_seed": 20291230,
+      "methods": {
+        "rule": {
+          "accuracy": 0.9466666666666667,
+          "macro_f1": 0.9456846676895788,
+          "dangerous_miss_rate": 0.058823529411764705,
+          "false_brake_rate": 0.009259259259259259,
+          "n": 600,
+          "class_counts": {
+            "safe": 108,
+            "caution": 305,
+            "danger": 187
+          },
+          "confusion_matrix": [
+            [
+              101,
+              6,
+              1
+            ],
+            [
+              5,
+              291,
+              9
+            ],
+            [
+              0,
+              11,
+              176
+            ]
+          ],
+          "latency_ms": 0.016114583333333335,
+          "latency_repeat_std_ms": 0.0004677698085062784,
+          "latency_repeats_ms": [
+            0.016183333333333334,
+            0.016902083333333335,
+            0.01576875,
+            0.01584375,
+            0.015875
+          ],
+          "latency_batch_size": 48
+        },
+        "bayes_manual": {
+          "accuracy": 0.7516666666666667,
+          "macro_f1": 0.7537315948933503,
+          "dangerous_miss_rate": 0.23529411764705882,
+          "false_brake_rate": 0.0,
+          "n": 600,
+          "class_counts": {
+            "safe": 108,
+            "caution": 305,
+            "danger": 187
+          },
+          "confusion_matrix": [
+            [
+              103,
+              5,
+              0
+            ],
+            [
+              99,
+              205,
+              1
+            ],
+            [
+              1,
+              43,
+              143
+            ]
+          ],
+          "latency_ms": 0.03133791666666667,
+          "latency_repeat_std_ms": 0.00015442967430372696,
+          "latency_repeats_ms": [
+            0.03145625,
+            0.031308333333333334,
+            0.031083333333333334,
+            0.03138958333333333,
+            0.03145208333333333
+          ],
+          "latency_batch_size": 48
+        },
+        "bayes_learned": {
+          "accuracy": 0.8966666666666666,
+          "macro_f1": 0.8876625884341569,
+          "dangerous_miss_rate": 0.11229946524064172,
+          "false_brake_rate": 0.009259259259259259,
+          "n": 600,
+          "class_counts": {
+            "safe": 108,
+            "caution": 305,
+            "danger": 187
+          },
+          "confusion_matrix": [
+            [
+              95,
+              12,
+              1
+            ],
+            [
+              24,
+              277,
+              4
+            ],
+            [
+              1,
+              20,
+              166
+            ]
+          ],
+          "latency_ms": 0.020655,
+          "latency_repeat_std_ms": 5.18243561357866e-05,
+          "latency_repeats_ms": [
+            0.0207375,
+            0.0206,
+            0.020633333333333333,
+            0.0206375,
+            0.020666666666666667
+          ],
+          "latency_batch_size": 48
+        },
+        "ds": {
+          "accuracy": 0.7883333333333333,
+          "macro_f1": 0.7761069084598496,
+          "dangerous_miss_rate": 0.3422459893048128,
+          "false_brake_rate": 0.018518518518518517,
+          "n": 600,
+          "class_counts": {
+            "safe": 108,
+            "caution": 305,
+            "danger": 187
+          },
+          "confusion_matrix": [
+            [
+              94,
+              12,
+              2
+            ],
+            [
+              49,
+              256,
+              0
+            ],
+            [
+              8,
+              56,
+              123
+            ]
+          ],
+          "latency_ms": 0.0084375,
+          "latency_repeat_std_ms": 6.378879538497908e-05,
+          "latency_repeats_ms": [
+            0.008520833333333333,
+            0.00843125,
+            0.008383333333333333,
+            0.008370833333333333,
+            0.008481250000000001
+          ],
+          "latency_batch_size": 48
+        },
+        "ds_discounted": {
+          "accuracy": 0.7883333333333333,
+          "macro_f1": 0.7755354894889779,
+          "dangerous_miss_rate": 0.34759358288770054,
+          "false_brake_rate": 0.027777777777777776,
+          "n": 600,
+          "class_counts": {
+            "safe": 108,
+            "caution": 305,
+            "danger": 187
+          },
+          "confusion_matrix": [
+            [
+              94,
+              11,
+              3
+            ],
+            [
+              48,
+              257,
+              0
+            ],
+            [
+              8,
+              57,
+              122
+            ]
+          ],
+          "latency_ms": 0.008734583333333334,
+          "latency_repeat_std_ms": 0.00010091379365577363,
+          "latency_repeats_ms": [
+            0.008910416666666667,
+            0.008714583333333333,
+            0.008689583333333334,
+            0.008704166666666667,
+            0.008654166666666666
+          ],
+          "latency_batch_size": 48
+        },
+        "hybrid": {
+          "accuracy": 0.9216666666666666,
+          "macro_f1": 0.9123960775076394,
+          "dangerous_miss_rate": 0.058823529411764705,
+          "false_brake_rate": 0.009259259259259259,
+          "n": 600,
+          "class_counts": {
+            "safe": 108,
+            "caution": 305,
+            "danger": 187
+          },
+          "confusion_matrix": [
+            [
+              95,
+              12,
+              1
+            ],
+            [
+              17,
+              282,
+              6
+            ],
+            [
+              1,
+              10,
+              176
+            ]
+          ],
+          "latency_ms": 0.06669958333333334,
+          "latency_repeat_std_ms": 0.0015345849454693314,
+          "latency_repeats_ms": [
+            0.06552291666666667,
+            0.06759583333333334,
+            0.0660625,
+            0.06536875,
+            0.06894791666666666
+          ],
+          "latency_batch_size": 48
+        }
+      }
+    }
+  ],
+  "metric_definitions": {
+    "accuracy": "正确预测 / 全部样本",
+    "macro_f1": "safe/caution/danger 三类F1等权平均；某类分母为0时该类F1=0",
+    "dangerous_miss_rate": "真实 danger 被判为 safe 或 caution 的数量 / 真实 danger 数量；越低越好",
+    "false_brake_rate": "真实 safe 被判为 danger 的数量 / 真实 safe 数量；越低越好",
+    "undefined_rate": "分母为0时导出 null，而非0"
+  },
+  "caveats": [
+    "仅为合成教学仿真，不代表道路测试或真实车辆安全性能，不连接车辆控制。",
+    "真值是预先声明的物理阈值策略；规则推理采用相近知识，因此干净数据天然有利于规则方法。",
+    "仅覆盖单步纵向风险决策，无闭环车辆动力学、横向规划、多车博弈或感知数据集验证。",
+    "传感器来自连续风险线索及独立扰动，不是真实传感器；合成分布限制外部有效性。",
+    "概率、D-S的pignistic值与界面置信度未校准为实际事故概率。",
+    "D-S证据可能因共享物理环境而相关；可靠度与冲突修正是可检验的启发式，并不保证更高准确率。",
+    "混合方法保留行人/红灯硬约束，但不是所有规则的危险结论；应同时看漏判率与误刹率。",
+    "延时受电脑负载影响；可复现的是数据、预测与统计口径，耗时不保证逐位一致。"
+  ]
+}

@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="600" viewBox="0 0 1100 600">
+<rect width="100%" height="100%" fill="#111c29"/>
+<style>text{font-family:Microsoft YaHei,Arial,sans-serif;fill:#dbe6ef}.axis{stroke:#3b4e61;stroke-width:1}.grid{stroke:#26384a;stroke-width:1}</style>
+<text x="50" y="44" font-size="24" font-weight="700">噪声强度与决策准确率</text>
+<text x="50" y="72" font-size="13" fill="#9db0bf">三组独立种子均值；竖线为±1样本标准差；固定缺失率3%、冲突率5%</text>
+<path class="grid" d="M80,120.0H800"/>
+<text x="68" y="125.0" text-anchor="end" font-size="12">100%</text>
+<path class="grid" d="M80,194.0H800"/>
+<text x="68" y="199.0" text-anchor="end" font-size="12">80%</text>
+<path class="grid" d="M80,268.0H800"/>
+<text x="68" y="273.0" text-anchor="end" font-size="12">60%</text>
+<path class="grid" d="M80,342.0H800"/>
+<text x="68" y="347.0" text-anchor="end" font-size="12">40%</text>
+<path class="grid" d="M80,416.0H800"/>
+<text x="68" y="421.0" text-anchor="end" font-size="12">20%</text>
+<path class="grid" d="M80,490.0H800"/>
+<text x="68" y="495.0" text-anchor="end" font-size="12">0%</text>
+<text x="80.0" y="517" text-anchor="middle" font-size="12">0%</text>
+<text x="260.0" y="517" text-anchor="middle" font-size="12">10%</text>
+<text x="350.0" y="517" text-anchor="middle" font-size="12">15%</text>
+<text x="440.0" y="517" text-anchor="middle" font-size="12">20%</text>
+<text x="620.0" y="517" text-anchor="middle" font-size="12">30%</text>
+<text x="800.0" y="517" text-anchor="middle" font-size="12">40%</text>
+<path class="axis" d="M80,120V490H800"/>
+<text x="440.0" y="550" text-anchor="middle" font-size="14">观测噪声强度（非错误标签比例）</text>
+<polyline fill="none" stroke="#c9924a" stroke-width="2.5" points="80.00,120.00 260.00,136.65 350.00,144.87 440.00,157.00 620.00,174.27 800.00,191.53"/>
+<path d="M80.00,120.00V120.00M76.00,120.00H84.00M76.00,120.00H84.00" stroke="#c9924a" opacity=".65"/>
+<circle cx="80.00" cy="120.00" r="3.5" fill="#c9924a"/>
+<path d="M260.00,133.22V140.08M256.00,133.22H264.00M256.00,140.08H264.00" stroke="#c9924a" opacity=".65"/>
+<circle cx="260.00" cy="136.65" r="3.5" fill="#c9924a"/>
+<path d="M350.00,140.16V149.58M346.00,140.16H354.00M346.00,149.58H354.00" stroke="#c9924a" opacity=".65"/>
+<circle cx="350.00" cy="144.87" r="3.5" fill="#c9924a"/>
+<path d="M440.00,154.86V159.14M436.00,154.86H444.00M436.00,159.14H444.00" stroke="#c9924a" opacity=".65"/>
+<circle cx="440.00" cy="157.00" r="3.5" fill="#c9924a"/>
+<path d="M620.00,172.13V176.40M616.00,172.13H624.00M616.00,176.40H624.00" stroke="#c9924a" opacity=".65"/>
+<circle cx="620.00" cy="174.27" r="3.5" fill="#c9924a"/>
+<path d="M800.00,187.26V195.81M796.00,187.26H804.00M796.00,195.81H804.00" stroke="#c9924a" opacity=".65"/>
+<circle cx="800.00" cy="191.53" r="3.5" fill="#c9924a"/>
+<path d="M835,143h25" stroke="#c9924a" stroke-width="3"/>
+<text x="870" y="148" font-size="14">确定性规则</text>
+<polyline fill="none" stroke="#8c90dd" stroke-width="2.5" points="80.00,178.99 260.00,204.69 350.00,213.53 440.00,219.69 620.00,231.62 800.00,238.61"/>
+<path d="M80.00,177.57V180.42M76.00,177.57H84.00M76.00,180.42H84.00" stroke="#8c90dd" opacity=".65"/>
+<circle cx="80.00" cy="178.99" r="3.5" fill="#8c90dd"/>
+<path d="M260.00,199.52V209.86M256.00,199.52H264.00M256.00,209.86H264.00" stroke="#8c90dd" opacity=".65"/>
+<circle cx="260.00" cy="204.69" r="3.5" fill="#8c90dd"/>
+<path d="M350.00,204.78V222.28M346.00,204.78H354.00M346.00,222.28H354.00" stroke="#8c90dd" opacity=".65"/>
+<circle cx="350.00" cy="213.53" r="3.5" fill="#8c90dd"/>
+<path d="M440.00,207.64V231.75M436.00,207.64H444.00M436.00,231.75H444.00" stroke="#8c90dd" opacity=".65"/>
+<circle cx="440.00" cy="219.69" r="3.5" fill="#8c90dd"/>
+<path d="M620.00,226.57V236.66M616.00,226.57H624.00M616.00,236.66H624.00" stroke="#8c90dd" opacity=".65"/>
+<circle cx="620.00" cy="231.62" r="3.5" fill="#8c90dd"/>
+<path d="M800.00,232.43V244.78M796.00,232.43H804.00M796.00,244.78H804.00" stroke="#8c90dd" opacity=".65"/>
+<circle cx="800.00" cy="238.61" r="3.5" fill="#8c90dd"/>
+<path d="M835,185h25" stroke="#8c90dd" stroke-width="3"/>
+<text x="870" y="190" font-size="14">贝叶斯·专家参数</text>
+<polyline fill="none" stroke="#42b8dd" stroke-width="2.5" points="80.00,158.03 260.00,157.00 350.00,160.70 440.00,171.18 620.00,190.92 800.00,207.98"/>
+<path d="M80.00,153.40V162.66M76.00,153.40H84.00M76.00,162.66H84.00" stroke="#42b8dd" opacity=".65"/>
+<circle cx="80.00" cy="158.03" r="3.5" fill="#42b8dd"/>
+<path d="M260.00,153.80V160.20M256.00,153.80H264.00M256.00,160.20H264.00" stroke="#42b8dd" opacity=".65"/>
+<circle cx="260.00" cy="157.00" r="3.5" fill="#42b8dd"/>
+<path d="M350.00,156.95V164.45M346.00,156.95H354.00M346.00,164.45H354.00" stroke="#42b8dd" opacity=".65"/>
+<circle cx="350.00" cy="160.70" r="3.5" fill="#42b8dd"/>
+<path d="M440.00,167.98V174.39M436.00,167.98H444.00M436.00,174.39H444.00" stroke="#42b8dd" opacity=".65"/>
+<circle cx="440.00" cy="171.18" r="3.5" fill="#42b8dd"/>
+<path d="M620.00,187.65V194.18M616.00,187.65H624.00M616.00,194.18H624.00" stroke="#42b8dd" opacity=".65"/>
+<circle cx="620.00" cy="190.92" r="3.5" fill="#42b8dd"/>
+<path d="M800.00,204.26V211.69M796.00,204.26H804.00M796.00,211.69H804.00" stroke="#42b8dd" opacity=".65"/>
+<circle cx="800.00" cy="207.98" r="3.5" fill="#42b8dd"/>
+<path d="M835,227h25" stroke="#42b8dd" stroke-width="3"/>
+<text x="870" y="232" font-size="14">贝叶斯·学习参数</text>
+<polyline fill="none" stroke="#e4819d" stroke-width="2.5" points="80.00,189.89 260.00,190.09 350.00,195.03 440.00,206.13 620.00,237.17 800.00,267.59"/>
+<path d="M80.00,187.72V192.05M76.00,187.72H84.00M76.00,192.05H84.00" stroke="#e4819d" opacity=".65"/>
+<circle cx="80.00" cy="189.89" r="3.5" fill="#e4819d"/>
+<path d="M260.00,189.15V191.04M256.00,189.15H264.00M256.00,191.04H264.00" stroke="#e4819d" opacity=".65"/>
+<circle cx="260.00" cy="190.09" r="3.5" fill="#e4819d"/>
+<path d="M350.00,191.92V198.13M346.00,191.92H354.00M346.00,198.13H354.00" stroke="#e4819d" opacity=".65"/>
+<circle cx="350.00" cy="195.03" r="3.5" fill="#e4819d"/>
+<path d="M440.00,202.21V210.04M436.00,202.21H444.00M436.00,210.04H444.00" stroke="#e4819d" opacity=".65"/>
+<circle cx="440.00" cy="206.13" r="3.5" fill="#e4819d"/>
+<path d="M620.00,232.12V242.21M616.00,232.12H624.00M616.00,242.21H624.00" stroke="#e4819d" opacity=".65"/>
+<circle cx="620.00" cy="237.17" r="3.5" fill="#e4819d"/>
+<path d="M800.00,260.58V274.60M796.00,260.58H804.00M796.00,274.60H804.00" stroke="#e4819d" opacity=".65"/>
+<circle cx="800.00" cy="267.59" r="3.5" fill="#e4819d"/>
+<path d="M835,269h25" stroke="#e4819d" stroke-width="3"/>
+<text x="870" y="274" font-size="14">D-S·经典合成</text>
+<polyline fill="none" stroke="#6bc9a4" stroke-width="2.5" points="80.00,190.51 260.00,191.33 350.00,196.67 440.00,206.95 620.00,240.87 800.00,269.44"/>
+<path d="M80.00,188.34V192.67M76.00,188.34H84.00M76.00,192.67H84.00" stroke="#6bc9a4" opacity=".65"/>
+<circle cx="80.00" cy="190.51" r="3.5" fill="#6bc9a4"/>
+<path d="M260.00,190.39V192.27M256.00,190.39H264.00M256.00,192.27H264.00" stroke="#6bc9a4" opacity=".65"/>
+<circle cx="260.00" cy="191.33" r="3.5" fill="#6bc9a4"/>
+<path d="M350.00,194.34V199.01M346.00,194.34H354.00M346.00,199.01H354.00" stroke="#6bc9a4" opacity=".65"/>
+<circle cx="350.00" cy="196.67" r="3.5" fill="#6bc9a4"/>
+<path d="M440.00,204.26V209.64M436.00,204.26H444.00M436.00,209.64H444.00" stroke="#6bc9a4" opacity=".65"/>
+<circle cx="440.00" cy="206.95" r="3.5" fill="#6bc9a4"/>
+<path d="M620.00,239.24V242.50M616.00,239.24H624.00M616.00,242.50H624.00" stroke="#6bc9a4" opacity=".65"/>
+<circle cx="620.00" cy="240.87" r="3.5" fill="#6bc9a4"/>
+<path d="M800.00,259.88V279.00M796.00,259.88H804.00M796.00,279.00H804.00" stroke="#6bc9a4" opacity=".65"/>
+<circle cx="800.00" cy="269.44" r="3.5" fill="#6bc9a4"/>
+<path d="M835,311h25" stroke="#6bc9a4" stroke-width="3"/>
+<text x="870" y="316" font-size="14">D-S·冲突修正</text>
+<polyline fill="none" stroke="#e7b456" stroke-width="2.5" points="80.00,152.48 260.00,154.12 350.00,158.23 440.00,165.02 620.00,180.64 800.00,198.32"/>
+<path d="M80.00,146.78V158.17M76.00,146.78H84.00M76.00,158.17H84.00" stroke="#e7b456" opacity=".65"/>
+<circle cx="80.00" cy="152.48" r="3.5" fill="#e7b456"/>
+<path d="M260.00,147.36V160.89M256.00,147.36H264.00M256.00,160.89H264.00" stroke="#e7b456" opacity=".65"/>
+<circle cx="260.00" cy="154.12" r="3.5" fill="#e7b456"/>
+<path d="M350.00,149.94V166.53M346.00,149.94H354.00M346.00,166.53H354.00" stroke="#e7b456" opacity=".65"/>
+<circle cx="350.00" cy="158.23" r="3.5" fill="#e7b456"/>
+<path d="M440.00,159.13V170.90M436.00,159.13H444.00M436.00,170.90H444.00" stroke="#e7b456" opacity=".65"/>
+<circle cx="440.00" cy="165.02" r="3.5" fill="#e7b456"/>
+<path d="M620.00,178.07V183.21M616.00,178.07H624.00M616.00,183.21H624.00" stroke="#e7b456" opacity=".65"/>
+<circle cx="620.00" cy="180.64" r="3.5" fill="#e7b456"/>
+<path d="M800.00,193.87V202.76M796.00,193.87H804.00M796.00,202.76H804.00" stroke="#e7b456" opacity=".65"/>
+<circle cx="800.00" cy="198.32" r="3.5" fill="#e7b456"/>
+<path d="M835,353h25" stroke="#e7b456" stroke-width="3"/>
+<text x="870" y="358" font-size="14">混合推理</text>
+</svg>
